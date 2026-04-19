@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanjana Prajapati — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F9F5EE;
+    --ink: #1A1208;
+    --ink-light: #3D2E14;
+    --amber: #C8821A;
+    --amber-light: #F2C96B;
+    --amber-pale: #FDF3DC;
+    --moss: #3A5441;
+    --stone: #8C7B5E;
+    --stone-light: #D4C9B4;
+    --white: #FFFFFF;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(249,245,238,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--stone-light);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--stone);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--amber); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--amber-pale);
+    width: 600px; height: 600px;
+    right: -100px; top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.7;
+  }
+
+  .hero-dots {
+    position: absolute;
+    left: 3rem; top: 10rem;
+    display: grid;
+    grid-template-columns: repeat(6, 14px);
+    gap: 10px;
+  }
+
+  .hero-dots span {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--stone-light);
+    display: block;
+  }
+
+  .hero-left {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--amber);
+    background: var(--amber-pale);
+    border: 1px solid var(--amber-light);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--amber);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-name em {
+    color: var(--amber);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--stone);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.8rem;
+    text-transform: uppercase;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--ink-light);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-primary:hover { background: var(--amber); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    padding: 0.85rem 2rem;
+    border: 1.5px solid var(--stone-light);
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+
+  .btn-outline:hover { border-color: var(--amber); color: var(--amber); transform: translateY(-1px); }
+
+  .hero-right {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-card {
+    background: var(--white);
+    border: 1px solid var(--stone-light);
+    border-radius: 16px;
+    padding: 2.5rem;
+    max-width: 340px;
+    width: 100%;
+    position: relative;
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--amber-light), transparent 60%);
+    z-index: -1;
+    opacity: 0.5;
+  }
+
+  .avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--amber), var(--moss));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: white;
+    margin-bottom: 1.2rem;
+  }
+
+  .card-name {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .card-role {
+    font-size: 0.82rem;
+    color: var(--stone);
+    font-family: var(--mono);
+    margin-bottom: 1.5rem;
+  }
+
+  .card-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--stone-light);
+  }
+
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    color: var(--amber);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.72rem; color: var(--stone); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 40px;
+    height: 1px;
+    background: var(--amber-light);
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ABOUT */
+  #about {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  #about .section-label { color: var(--amber-light); }
+  #about .section-label::after { background: var(--amber); }
+  #about .section-title { color: var(--cream); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: rgba(249,245,238,0.8);
+  }
+
+  .about-text p { margin-bottom: 1.2rem; }
+
+  .about-right {}
+
+  .edu-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 1.8rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .edu-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--amber);
+  }
+
+  .edu-school {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-major {
+    font-size: 0.9rem;
+    color: rgba(249,245,238,0.6);
+    margin-bottom: 0.8rem;
+  }
+
+  .edu-badge {
+    display: inline-block;
+    background: var(--amber);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-family: var(--mono);
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--cream); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .project-card {
+    background: var(--white);
+    border: 1px solid var(--stone-light);
+    border-radius: 12px;
+    padding: 2rem;
+    position: relative;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--amber), var(--moss));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--amber-light);
+    box-shadow: 0 12px 40px rgba(200,130,26,0.12);
+  }
+
+  .project-card:hover::after { transform: scaleX(1); }
+
+  .project-num {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--stone-light);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .project-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .project-title {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    line-height: 1.25;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+  }
+
+  .project-desc {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--stone);
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    background: var(--amber-pale);
+    color: var(--amber);
+    border: 1px solid var(--amber-light);
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--amber-pale); }
+
+  .skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .skill-group {
+    background: var(--white);
+    border: 1px solid var(--stone-light);
+    border-radius: 12px;
+    padding: 1.8rem;
+  }
+
+  .skill-group-title {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--stone-light);
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+  }
+
+  .skill-name {
+    font-size: 0.9rem;
+    color: var(--ink-light);
+    font-weight: 500;
+  }
+
+  .skill-bar-wrap {
+    flex: 1;
+    height: 4px;
+    background: var(--stone-light);
+    border-radius: 2px;
+    margin: 0 1rem;
+    overflow: hidden;
+  }
+
+  .skill-bar {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--amber), var(--moss));
+  }
+
+  /* CONTACT / FOOTER */
+  #contact {
+    background: var(--ink);
+    color: var(--cream);
+    text-align: center;
+  }
+
+  #contact .section-label { justify-content: center; }
+  #contact .section-label::after { display: none; }
+  #contact .section-title { color: var(--cream); }
+
+  .contact-desc {
+    font-size: 1.05rem;
+    color: rgba(249,245,238,0.65);
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  .contact-email {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 1rem;
+    color: var(--amber-light);
+    text-decoration: none;
+    border-bottom: 1px solid var(--amber);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+    margin-bottom: 3rem;
+  }
+
+  .contact-email:hover { color: var(--amber); }
+
+  .footer-line {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 2rem;
+    font-size: 0.8rem;
+    color: rgba(249,245,238,0.3);
+    font-family: var(--mono);
+    letter-spacing: 0.05em;
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    #hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 3rem; }
+    .hero-right { justify-content: flex-start; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-container { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">SP.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-circle"></div>
+    <div class="hero-dots">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <div class="hero-left fade-up">
+    <div class="hero-tag">Available for opportunities</div>
+    <h1 class="hero-name">Sanjana<br><em>Prajapati</em></h1>
+    <p class="hero-subtitle">Computer Applications · Developer · Builder</p>
+    <p class="hero-desc">
+      Crafting intelligent systems and elegant digital experiences. Passionate about AI, information retrieval, and building tools that genuinely help people.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right fade-up" style="transition-delay: 0.2s;">
+    <div class="hero-card">
+      <div class="avatar">SP</div>
+      <div class="card-name">Sanjana Prajapati</div>
+      <div class="card-role">BCA Graduate · CGPA 3.95/4.0</div>
+      <div class="card-stats">
+        <div class="stat-item">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Projects</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3.95</div>
+          <div class="stat-label">CGPA</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">AI</div>
+          <div class="stat-label">Focus</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Curiosity</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 — About</div>
+  <div class="about-grid">
+    <div class="fade-up">
+      <h2 class="section-title">The person<br>behind the code.</h2>
+      <div class="about-text">
+        <p>I'm a Computer Applications graduate with a strong academic record and a deep love for building systems that think. My work sits at the intersection of AI, data, and practical software engineering.</p>
+        <p>From building RAG-based document retrieval systems to designing full-stack portals, I enjoy solving problems that have real-world impact — especially those that make people's workflows smarter and more efficient.</p>
+        <p>When I'm not coding, I'm likely organizing my second brain or exploring new productivity frameworks.</p>
+      </div>
+    </div>
+
+    <div class="fade-up" style="transition-delay: 0.15s;">
+      <div class="edu-card">
+        <div class="edu-school">Samarpan Academy (ICMS)</div>
+        <div class="edu-major">Bachelor of Computer Application (BCA)</div>
+        <div class="edu-badge">CGPA — 3.95 / 4.0</div>
+      </div>
+
+      <div style="background: rgba(200,130,26,0.08); border: 1px solid rgba(200,130,26,0.2); border-radius: 12px; padding: 1.5rem;">
+        <div style="font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; color: var(--amber-light); margin-bottom: 1rem;">INTERESTS</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+          <span style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); color: rgba(249,245,238,0.85); padding: 0.35rem 0.8rem; border-radius: 6px; font-size: 0.83rem;">Retrieval-Augmented Generation</span>
+          <span style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); color: rgba(249,245,238,0.85); padding: 0.35rem 0.8rem; border-radius: 6px; font-size: 0.83rem;">Full-Stack Development</span>
+          <span style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); color: rgba(249,245,238,0.85); padding: 0.35rem 0.8rem; border-radius: 6px; font-size: 0.83rem;">Knowledge Management</span>
+          <span style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); color: rgba(249,245,238,0.85); padding: 0.35rem 0.8rem; border-radius: 6px; font-size: 0.83rem;">AI Systems</span>
+          <span style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); color: rgba(249,245,238,0.85); padding: 0.35rem 0.8rem; border-radius: 6px; font-size: 0.83rem;">Database Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">02 — Work</div>
+  <h2 class="section-title">Projects I've<br>built with care.</h2>
+
+  <div class="projects-grid">
+    <div class="project-card fade-up">
+      <div class="project-num">01</div>
+      <div class="project-icon" style="background: #FDF3DC;">🔍</div>
+      <h3 class="project-title">Document Retrieval System using RAG</h3>
+      <p class="project-desc">An intelligent document retrieval pipeline leveraging Retrieval-Augmented Generation to surface relevant information from large document corpora with high precision and contextual understanding.</p>
+      <div class="project-tags">
+        <span class="tag">RAG</span>
+        <span class="tag">LLM</span>
+        <span class="tag">Vector DB</span>
+        <span class="tag">Python</span>
+        <span class="tag">NLP</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-up" style="transition-delay: 0.1s;">
+      <div class="project-num">02</div>
+      <div class="project-icon" style="background: #E8F0E8;">📋</div>
+      <h3 class="project-title">Attendance Management System</h3>
+      <p class="project-desc">A full-featured attendance tracking application for institutions, enabling real-time monitoring, automated reporting, and analytics dashboards for administrators and students.</p>
+      <div class="project-tags">
+        <span class="tag">Full-Stack</span>
+        <span class="tag">Database</span>
+        <span class="tag">Dashboard</span>
+        <span class="tag">CRUD</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-up" style="transition-delay: 0.15s;">
+      <div class="project-num">03</div>
+      <div class="project-icon" style="background: #EDE8F8;">💼</div>
+      <h3 class="project-title">Freelance Portal</h3>
+      <p class="project-desc">A two-sided marketplace connecting freelancers with clients — featuring project listings, bidding systems, user profiles, and secure communication channels.</p>
+      <div class="project-tags">
+        <span class="tag">Web App</span>
+        <span class="tag">Marketplace</span>
+        <span class="tag">Auth</span>
+        <span class="tag">API</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-up" style="transition-delay: 0.2s;">
+      <div class="project-num">04</div>
+      <div class="project-icon" style="background: #FDE8DC;">🧠</div>
+      <h3 class="project-title">My Personal Second Brain</h3>
+      <p class="project-desc">A custom personal knowledge management system designed to capture, connect, and resurface ideas — inspired by Zettelkasten methodology and modern PKM tools.</p>
+      <div class="project-tags">
+        <span class="tag">PKM</span>
+        <span class="tag">Zettelkasten</span>
+        <span class="tag">Note-taking</span>
+        <span class="tag">Search</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">03 — Skills</div>
+  <h2 class="section-title">Tools &amp; technologies<br>I work with.</h2>
+
+  <div class="skills-container">
+    <div class="skill-group fade-up">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-item">
+        <span class="skill-name">Python</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width: 88%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">JavaScript</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width: 78%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">SQL</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width: 82%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">HTML / CSS</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width: 85%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-group fade-up" style="transition-delay: 0.1s;">
+      <div class="skill-group-title">Frameworks & Tools</div>
+      <div class="skill-item">
+        <span class="skill-name">LangChain / RAG</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width: 80%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">React / Node.js</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width: 72%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Django / Flask</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width: 75%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Git & GitHub</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width: 88%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-group fade-up" style="transition-delay: 0.2s;">
+      <div class="skill-group-title">Domains</div>
+      <div class="skill-item">
+        <span class="skill-name">AI / LLMs</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width: 83%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Database Design</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width: 80%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">System Design</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width: 70%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Knowledge Management</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width: 90%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">04 — Contact</div>
+  <h2 class="section-title fade-up">Let's build something<br>meaningful together.</h2>
+  <p class="contact-desc fade-up">Open to full-time roles, internships, and interesting project collaborations. Don't hesitate to reach out — I'd love to hear from you.</p>
+  <a href="mailto:sanjana.prajapati@email.com" class="contact-email fade-up">sanjana.prajapati@email.com</a>
+  <div class="footer-line fade-up">
+    Designed &amp; built by Sanjana Prajapati · 2025
+  </div>
+</section>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach((el, i) => {
+    el.style.transitionDelay = el.style.transitionDelay || `${i * 0.05}s`;
+    obs.observe(el);
+  });
+
+  // Trigger hero immediately
+  setTimeout(() => {
+    document.querySelectorAll('#hero .fade-up').forEach(el => el.classList.add('visible'));
+  }, 100);
+</script>
+</body>
+</html>
